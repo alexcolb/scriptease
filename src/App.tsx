@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { fetchItems, DataItem } from './mock/api';
-import MockContent from './components/mockContent';
+import MockContent from './components/MockContent';
 
 const App: React.FC = () => {
   const [items, setItems] = useState<DataItem[]>([]);
