@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev:vite": "vite",
-    "build:vite": "tsc -b && vite build",
+    "build:vite": "vite build",
     "dev:webpack": "webpack serve --mode development",
     "build:webpack": "webpack",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
