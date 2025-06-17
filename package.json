@@ -7,7 +7,7 @@
     "dev:vite": "vite",
     "build:vite": "tsc -b && vite build",
     "dev:webpack": "webpack serve --mode development",
-    "build:webpack": "webpack --mode production",
+    "build:webpack": "webpack",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
     "preview": "vite preview"
   },
