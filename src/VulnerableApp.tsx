@@ -1,5 +1,6 @@
 import React, { useEffect, useState, lazy, Suspense } from 'react';
-import { fetchItems, DataItem, saveItem } from './mock/api';
+import { fetchItems, saveItem } from './mock/api';
+import type { DataItem } from './mock/api';
 
 // Lazy-load MockContent to split bundle
 const MockContent = lazy(() =>
@@ -8,7 +9,6 @@ const MockContent = lazy(() =>
     './components/MockContent'
   )
 );
-
 
 // 1. DOM-based XSS via dangerouslySetInnerHTML
 const SearchBar: React.FC = () => {

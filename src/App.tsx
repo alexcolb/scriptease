@@ -1,5 +1,6 @@
 import React, { useEffect, useState, lazy, Suspense } from 'react';
-import { fetchItems, DataItem } from './mock/api';
+import { fetchItems } from './mock/api';
+import type { DataItem } from './mock/api';
 
 const MockContent = lazy(() =>
   import(
