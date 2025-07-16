@@ -1,35 +1,42 @@
 import React, { useEffect } from 'react';
 
-export const RedirectDemo: React.FC = () => {
-  // Source #3: document.cookie
-  const redirectUrl = document.cookie
+interface RedirectDemoProps {
+  showHint: boolean;
+}
+
+export const RedirectDemo: React.FC<RedirectDemoProps> = ({ showHint }) => {
+  const redirectUrlCookie = document.cookie
     .split('; ')
     .find(row => row.startsWith('redirectUrl='))
     ?.split('=')[1];
 
   useEffect(() => {
-    if (redirectUrl) {
-      // Dangerous sink: open redirect
-      window.location.href = redirectUrl;
+    if (redirectUrlCookie) {
+      document.cookie = 'redirectUrl=; Max-Age=0; path=/';
+      window.location.href = redirectUrlCookie;
     }
-  }, [redirectUrl]);
+  }, [redirectUrlCookie]);
 
   return (
     <div className="p-4 bg-gray-100 rounded shadow my-2">
-      <h2 className="font-semibold mb-1">Vulnerability 3: Open Redirect via Cookie</h2>
+      <p><strong>Intended use:</strong> Store a redirect target in a cookie and refresh the page.</p>
 
-      <p><strong>Intended use:</strong> A “Go Home” button.</p>
       <button
-        onClick={() => (window.location.href = '/')}
+        onClick={() => {
+          document.cookie = 'redirectUrl=/; path=/';
+          window.location.reload();
+        }}
         className="px-4 py-1 bg-blue-500 text-white rounded mb-2"
       >
         Go Home
       </button>
 
-      <p><strong>Malicious sink:</strong> Redirect based on <code>redirectUrl</code> cookie</p>
-      <p className="text-sm text-gray-600">
-        In console: <code>document.cookie=&quot;redirectUrl=http://evil.com&quot;</code> then refresh.
-      </p>
+      <p><strong>Malicious sink:</strong> Redirect using <code>redirectUrl</code> cookie.</p>
+      <p><strong>Payload source:</strong> <code>document.cookie</code>.</p>
+
+      {showHint && (
+        <p><strong>Hint:</strong> In the console, run <code>document.cookie=&quot;redirectUrl=http://evil.com&quot;</code> then refresh.</p>
+      )}
     </div>
   );
 };
