@@ -17,9 +17,12 @@ tsconfig.tsbuildinfo
 .vscode/*
 !.vscode/extensions.json
 .idea
+.netlify/*
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+coverage
+package-lock.json
