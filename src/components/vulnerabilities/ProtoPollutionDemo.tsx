@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
 
 interface Config { theme: string; }
-interface ProtoPollutionDemoProps { showHint: boolean; }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const vulnerableSafeMerge = (a: Record<string, any>, b: Record<string, any>) => {
@@ -19,7 +19,7 @@ const vulnerableSafeMerge = (a: Record<string, any>, b: Record<string, any>) => 
   return a;
 };
 
-export const ProtoPollutionDemo: React.FC<ProtoPollutionDemoProps> = ({ showHint }) => {
+export const ProtoPollutionDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
   const defaultConfig: Config = { theme: 'light' };
   const [config, setConfig] = useState<Config>(defaultConfig);
 
@@ -64,8 +64,6 @@ export const ProtoPollutionDemo: React.FC<ProtoPollutionDemoProps> = ({ showHint
 
   return (
     <div className="p-4 bg-gray-100 rounded shadow my-2">
-      <h2 className="font-semibold mb-1">Vulnerability 5: Prototype Pollution</h2>
-
       <p><strong>Intended use:</strong> Load user theme via postMessage</p>
       <p>Current theme: <strong>{config.theme}</strong></p>
       <p>Value of <code>auth.isAdmin</code>: <strong>{auth.isAdmin?.toString() || 'undefined'}</strong></p>

@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
+import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
 
-interface EvalDemoProps {
-  showHint: boolean;
-}
 
-export const EvalDemo: React.FC<EvalDemoProps> = ({ showHint }) => {
+export const EvalDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
   const [expr, setExpr] = useState('');
   const [result, setResult] = useState('');
 

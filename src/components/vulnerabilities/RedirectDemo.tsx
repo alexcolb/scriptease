@@ -1,10 +1,9 @@
 import React, { useEffect } from 'react';
 
-interface RedirectDemoProps {
-  showHint: boolean;
-}
+import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
 
-export const RedirectDemo: React.FC<RedirectDemoProps> = ({ showHint }) => {
+
+export const RedirectDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
   const redirectUrlCookie = document.cookie
     .split('; ')
     .find(row => row.startsWith('redirectUrl='))

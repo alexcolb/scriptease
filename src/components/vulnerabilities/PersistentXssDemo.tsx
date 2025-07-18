@@ -1,10 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
 
-interface PersistentXssDemoProps {
-  showHint: boolean;
-}
-
-export const PersistentXssDemo: React.FC<PersistentXssDemoProps> = ({ showHint }) => {
+export const PersistentXssDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
   const [comment, setComment] = useState('');
   const [stored, setStored] = useState('');
 
