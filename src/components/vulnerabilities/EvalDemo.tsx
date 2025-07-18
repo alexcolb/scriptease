@@ -8,7 +8,7 @@ export const EvalDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
 
   const handleRun = () => {
     try {
-      // eslint-disable-next-line no-eval
+       
       const res = eval(expr);
       setResult(String(res));
     } catch {

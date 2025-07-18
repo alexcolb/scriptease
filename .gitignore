@@ -25,4 +25,3 @@ tsconfig.tsbuildinfo
 *.sln
 *.sw?
 coverage
-package-lock.json

@@ -50,7 +50,7 @@ export const ProtoPollutionDemo: React.FC<VulnerabilityDemoProps> = ({ showHint 
     };
     window.addEventListener('message', handler);
     return () => window.removeEventListener('message', handler);
-  }, []);
+  }, [defaultConfig]);
 
   const simulateMessage = () => {
     // attacker could send __proto__ overrides here
