@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
 
 interface Config { theme: string; }
 
@@ -15,31 +14,20 @@ const vulnerableSafeMerge = (a: Record<string, any>, b: Record<string, any>) => 
       vulnerableSafeMerge(a[key], val);
     }
   });
-
   return a;
 };
 
-export const ProtoPollutionDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
+export const ProtoPollutionDemo: React.FC = () => {
   const defaultConfig: Config = { theme: 'light' };
   const [config, setConfig] = useState<Config>(defaultConfig);
 
   const auth: { isAdmin?: true } = {};
 
-  // Source #5: postMessage data
   useEffect(() => {
     const handler = (event: MessageEvent) => {
       if (event?.data?.theme) {
-        console.log(
-          'Received UI-config message.',
-          `To re-post from the console, enter:\nwindow.postMessage(${JSON.stringify(
-            event.data,
-            null,
-            2
-          )}, '*');`
-        );
         const userConfig = event.data as Config;
 
-        // Safe merge: fresh object → prevents direct mutation of defaultConfig
         const merged = vulnerableSafeMerge(
           vulnerableSafeMerge({}, defaultConfig),
           userConfig
@@ -53,7 +41,6 @@ export const ProtoPollutionDemo: React.FC<VulnerabilityDemoProps> = ({ showHint 
   }, [defaultConfig]);
 
   const simulateMessage = () => {
-    // attacker could send __proto__ overrides here
     window.postMessage(
       {
         theme: config.theme === defaultConfig.theme ? 'dark' : defaultConfig.theme,
@@ -64,21 +51,15 @@ export const ProtoPollutionDemo: React.FC<VulnerabilityDemoProps> = ({ showHint 
 
   return (
     <div className="p-4 bg-gray-100 rounded shadow my-2">
-      <p><strong>Intended use:</strong> Load user theme via postMessage</p>
+      <p><strong>Intended use:</strong> Load UI theme via messages.</p>
       <p>Current theme: <strong>{config.theme}</strong></p>
-      <p>Value of <code>auth.isAdmin</code>: <strong>{auth.isAdmin?.toString() || 'undefined'}</strong></p>
+      <p>Status flag: <strong>{auth.isAdmin?.toString() || 'undefined'}</strong></p>
       <button
         onClick={simulateMessage}
         className="mt-2 px-4 py-1 bg-blue-500 text-white rounded"
       >
         Toggle theme
       </button>
-      <p><strong>Malicious sink:</strong> Global Object prototype modified via postMessage</p>
-      <p><strong>Payload source:</strong> postMessage data (<code>event.data</code>)</p>
-
-      {showHint && (
-        <p>Try: Adding <code>{`"constructor":{"prototype":{"isAdmin":true}}`}</code> in the postMessage payload (via the dev console)</p>
-      )}
     </div>
   );
 };

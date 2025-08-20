@@ -1,9 +1,6 @@
 import React, { useEffect } from 'react';
 
-import type { VulnerabilityDemoProps } from './VulnerabilityDemoProps';
-
-
-export const RedirectDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => {
+export const RedirectDemo: React.FC = () => {
   const redirectUrlCookie = document.cookie
     .split('; ')
     .find(row => row.startsWith('redirectUrl='))
@@ -29,13 +26,6 @@ export const RedirectDemo: React.FC<VulnerabilityDemoProps> = ({ showHint }) => 
       >
         Go Home
       </button>
-
-      <p><strong>Malicious sink:</strong> Redirect using <code>redirectUrl</code> cookie.</p>
-      <p><strong>Payload source:</strong> <code>document.cookie</code>.</p>
-
-      {showHint && (
-        <p><strong>Hint:</strong> In the console, run <code>document.cookie=&quot;redirectUrl=http://evil.com&quot;</code> then refresh.</p>
-      )}
     </div>
   );
 };

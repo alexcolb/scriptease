@@ -13,18 +13,17 @@ import { PersistentXssDemo } from './components/vulnerabilities/PersistentXssDem
 import { ProtoPollutionDemo } from './components/vulnerabilities/ProtoPollutionDemo';
 
 const demos = [
-  { Component: XssDemo, title: 'DOM-based XSS' },
-  { Component: EvalDemo, title: 'Unsafe Eval' },
-  { Component: RedirectDemo, title: 'Open Redirect via Cookie' },
-  { Component: PersistentXssDemo, title: 'Persistent XSS' },
-  { Component: ProtoPollutionDemo, title: 'Prototype Pollution' },
+  { Component: XssDemo, title: 'Feedback' },
+  { Component: EvalDemo, title: 'Quick Math' },
+  { Component: RedirectDemo, title: 'Go to Page' },
+  { Component: PersistentXssDemo, title: 'Notes' },
+  { Component: ProtoPollutionDemo, title: 'Theme Settings' },
 ];
 
 const VulnerableApp: React.FC = () => {
   const [items, setItems] = useState<DataItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMock, setShowMock] = useState(false);
-  const [showHints, setShowHints] = useState(false);
 
   useEffect(() => {
     fetchItems().then(data => {
@@ -44,12 +43,6 @@ const VulnerableApp: React.FC = () => {
         >
           {showMock ? 'Hide Mock Content' : 'Load Mock Content'}
         </button>
-        <button
-          onClick={() => setShowHints(prev => !prev)}
-          className="px-4 py-2 bg-gray-600 text-white rounded"
-        >
-          {showHints ? 'Hide All Hints' : 'Show All Hints'}
-        </button>
       </div>
 
       {showMock && (
@@ -61,9 +54,9 @@ const VulnerableApp: React.FC = () => {
       {demos.map(({ Component, title }, idx) => (
         <div key={title} className="w-full max-w-md">
           <h2 className="text-2xl font-bold mb-2">
-            Vulnerability {idx + 1}: {title}
+            Section {idx + 1}: {title}
           </h2>
-          <Component showHint={showHints} />
+          <Component />
         </div>
       ))}
     </div>
