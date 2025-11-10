@@ -26,6 +26,14 @@ export const ProtoPollutionDemo: React.FC = () => {
   useEffect(() => {
     const handler = (event: MessageEvent) => {
       if (event?.data?.theme) {
+        console.log(
+          'Received UI-config message.',
+          `To re-post from the console, enter:\nwindow.postMessage(${JSON.stringify(
+            event.data,
+            null,
+            2
+          )}, '*');`
+        );
         const userConfig = event.data as Config;
 
         const merged = vulnerableSafeMerge(
