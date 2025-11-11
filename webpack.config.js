@@ -61,7 +61,7 @@ export default (env, argv) => ({
     }),
     new CopyWebpackPlugin({
       patterns: [
-        { from: "public", to: "public" },
+        { from: "public", to: "." },
       ],
     }),
   ],
