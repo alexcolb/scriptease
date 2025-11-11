@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import { CleanWebpackPlugin } from 'clean-webpack-plugin';
+import CopyWebpackPlugin from "copy-webpack-plugin";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -57,7 +58,12 @@ export default (env, argv) => ({
     new HtmlWebpackPlugin({
       template: path.resolve(__dirname, 'index.html'),
       inject: 'body'
-    })
+    }),
+    new CopyWebpackPlugin({
+      patterns: [
+        { from: "public", to: "public" },
+      ],
+    }),
   ],
   devServer: {
     static: path.resolve(__dirname, 'dist'),

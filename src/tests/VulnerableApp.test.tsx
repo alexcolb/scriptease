@@ -79,7 +79,7 @@ describe('Vulnerability components', () => {
   });
 
   it('XssDemo sanitizes via innerHTML on submit', () => {
-    render(<XssDemo showHint={false} />);
+    render(<XssDemo />);
     const textarea = screen.getByPlaceholderText('Enter your comment');
     fireEvent.change(textarea, {
       target: { value: '<span data-testid="xss">XSS</span>' },
@@ -93,7 +93,7 @@ describe('Vulnerability components', () => {
   });
 
   it('EvalDemo calculates expression and runs eval', () => {
-    render(<EvalDemo showHint={false} />);
+    render(<EvalDemo />);
     const input = screen.getByPlaceholderText('e.g. 1+2');
     const runBtn = screen.getByText('Run');
 
@@ -114,21 +114,21 @@ describe('Vulnerability components', () => {
 
   it('RedirectDemo performs open redirect from cookie', async () => {
     document.cookie = 'redirectUrl=http://evil.com';
-    render(<RedirectDemo showHint={false} />);
+    render(<RedirectDemo />);
     await waitFor(() => {
       expect(window.location.href).toBe('http://evil.com');
     });
   });
 
   it('RedirectDemo Go Home button reloads the page', () => {
-    render(<RedirectDemo showHint={false} />);
+    render(<RedirectDemo />);
     const homeBtn = screen.getByText('Go Home');
     fireEvent.click(homeBtn);
     expect(window.location.reload).toHaveBeenCalled();
   });
 
   it('PersistentXssDemo saves and renders stored comment unsafely', () => {
-    render(<PersistentXssDemo showHint={false} />);
+    render(<PersistentXssDemo />);
     const input = screen.getByPlaceholderText('Enter comment');
     const saveBtn = screen.getByText('Save');
 
@@ -140,13 +140,13 @@ describe('Vulnerability components', () => {
 
     // Simulate stored XSS
     localStorage.setItem('comment', '<b>evil</b>');
-    render(<PersistentXssDemo showHint={false} />);
+    render(<PersistentXssDemo />);
     const bold = screen.getByText('evil');
     expect(bold.tagName).toBe('B');
   });
 
   it('ProtoPollutionDemo updates theme via postMessage and resists pollution', () => {
-    render(<ProtoPollutionDemo showHint={false} />);
+    render(<ProtoPollutionDemo />);
     // Initial theme elements
     expect(screen.getByText('Current theme:')).toBeInTheDocument();
     expect(screen.getByText('light')).toBeInTheDocument();
