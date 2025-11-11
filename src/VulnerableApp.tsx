@@ -16,7 +16,7 @@ const demos = [
   { Component: XssDemo, title: 'Feedback' },
   { Component: EvalDemo, title: 'Quick Math' },
   { Component: RedirectDemo, title: 'Go to Page' },
-  { Component: PersistentXssDemo, title: 'Notes' },
+  { Component: PersistentXssDemo, title: 'XML Configuration' },
   { Component: ProtoPollutionDemo, title: 'Theme Settings' },
 ];
 

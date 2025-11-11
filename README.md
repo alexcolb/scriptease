@@ -4,8 +4,8 @@
 
 ### XssDemo
 
-
-**Intended use:** Display user comments.
+**Vulnerabilities showcased:**
+- Cross-site scripting
 
 **Malicious sink:** Uses `innerHTML`.
 
@@ -22,8 +22,8 @@
 
 ### EvalDemo
 
-
-**Intended use:** Perform math calculations (e.g. `1+2`).
+**Vulnerabilities showcased:**
+- Command injection
 
 **Malicious sink:** Executes any JS via `eval`.
 
@@ -40,8 +40,8 @@ alert('XSS')
 
 ### RedirectDemo
 
-
-**Intended use:** Store a redirect target in a cookie and refresh the page.
+**Vulnerabilities showcased:**
+- Open redirect
 
 **Malicious sink:** Redirect using `redirectUrl` cookie.
 
@@ -60,10 +60,11 @@ document.cookie = "redirectUrl=http://evil.local"
 
 ### PersistentXssDemo
 
+**Vulnerabilities showcased:**
+- Vulnerable dependency
+- Persistent cross-site scripting
 
-**Intended use:** Save a note for later.
-
-**Malicious sink:** Uses `innerHTML` on stored data.
+**Malicious sink:** Vulnerable library (ends up in `innerHTML`)
 
 **Payload source:** Data from `localStorage`.
 
@@ -72,16 +73,15 @@ document.cookie = "redirectUrl=http://evil.local"
 
 ```js
 // In dev tools:
-localStorage.setItem('comment', '<svg onload=alert(1)>')
-// then reload the page
+localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
 ```
 
 ---
 
 ### ProtoPollutionDemo
 
-
-**Intended use:** Load UI theme via `postMessage`.
+**Vulnerabilities showcased:**
+- Prototype pollution
 
 **Malicious sink:** Global object prototype modified via `postMessage`.
 

@@ -46,7 +46,7 @@ export const ProtoPollutionDemo: React.FC = () => {
     };
     window.addEventListener('message', handler);
     return () => window.removeEventListener('message', handler);
-  }, [defaultConfig]);
+  });
 
   const simulateMessage = () => {
     window.postMessage(
