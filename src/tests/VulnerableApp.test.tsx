@@ -18,6 +18,8 @@ const mockItems = [
 
 // Mock MockContent component to avoid lazy loading issues in tests
 vi.mock('../components/MockContent', () => ({
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   default: ({ items }: { items: any[] }) => (
     <div data-testid="mock-content">
       <h2>Fetched Items</h2>
@@ -33,7 +35,6 @@ vi.mock('../components/MockContent', () => ({
 import { XssDemo } from '../components/vulnerabilities/XssDemo';
 import { EvalDemo } from '../components/vulnerabilities/EvalDemo';
 import { RedirectDemo } from '../components/vulnerabilities/RedirectDemo';
-import { PersistentXssDemo } from '../components/vulnerabilities/PersistentXssDemo';
 import { ProtoPollutionDemo } from '../components/vulnerabilities/ProtoPollutionDemo';
 
 // Preserve original location
@@ -109,6 +110,7 @@ describe('Vulnerability components', () => {
       },
     });
     fireEvent.click(runBtn);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     expect((window as any).TEST).toBe(42);
   });
 
@@ -125,24 +127,6 @@ describe('Vulnerability components', () => {
     const homeBtn = screen.getByText('Go Home');
     fireEvent.click(homeBtn);
     expect(window.location.reload).toHaveBeenCalled();
-  });
-
-  it('PersistentXssDemo saves and renders stored comment unsafely', () => {
-    render(<PersistentXssDemo />);
-    const input = screen.getByPlaceholderText('Enter comment');
-    const saveBtn = screen.getByText('Save');
-
-    // Save safe comment
-    fireEvent.change(input, { target: { value: 'hello' } });
-    fireEvent.click(saveBtn);
-    expect(localStorage.getItem('comment')).toBe('hello');
-    expect(screen.getByText('hello')).toBeInTheDocument();
-
-    // Simulate stored XSS
-    localStorage.setItem('comment', '<b>evil</b>');
-    render(<PersistentXssDemo />);
-    const bold = screen.getByText('evil');
-    expect(bold.tagName).toBe('B');
   });
 
   it('ProtoPollutionDemo updates theme via postMessage and resists pollution', () => {

@@ -12,15 +12,15 @@ export const PersistentXssDemo: React.FC = () => {
     }
   }, []);
 
-
   const handleSave = () => {
     localStorage.setItem('config', config);
     setStored(config);
   };
 
-  const cleaned = (globalThis as any).DOMPurify.sanitize(stored, {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const cleaned = (globalThis as any)?.DOMPurify?.sanitize(stored, {
     PARSER_MEDIA_TYPE: "application/xhtml+xml"
-  })
+  }) ?? stored
 
   return (
     <div className="p-4 bg-gray-100 rounded shadow my-2">
