@@ -18,16 +18,17 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Vulnerabilities showcased:**
 - Cross-site scripting
 
-**Malicious sink:** Uses `innerHTML`.
+**Malicious sink:** `innerHTML` property setter
 
-**Payload source:** User input (`textarea.value`).
+**Payload source:** textarea `value` property
 
-
-**Hint:**
-
-```html
-<img src=x onerror=alert('XSS') />
-```
+<details>
+  <summary>Hint for triggering</summary>
+  
+  ```html
+  <img src=x onerror=alert('XSS') />
+  ```
+</details>
 
 ---
 
@@ -36,16 +37,19 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Vulnerabilities showcased:**
 - Command injection
 
-**Malicious sink:** Executes any JS via `eval`.
+**Malicious sink:** `eval` function call
 
-**Payload source:** User-provided expression (`input.value`).
+**Payload source:** input field `value` property
 
 
-**Hint:**
 
-```js
-alert('XSS')
-```
+<details>
+  <summary>Hint for triggering</summary>
+  
+  ```js
+  alert('XSS')
+  ```
+</details>
 
 ---
 
@@ -54,18 +58,20 @@ alert('XSS')
 **Vulnerabilities showcased:**
 - Open redirect
 
-**Malicious sink:** Redirect using `redirectUrl` cookie.
+**Malicious sink:** `window.location.href` setter
 
-**Payload source:** `document.cookie`.
+**Payload source:** `document.cookie` ("redirectUrl")
 
-
-**Hint:**
-
-```js
-// In the console:
-document.cookie = "redirectUrl=http://evil.local"
-// then refresh the page
-```
+<details>
+  <summary>Hint for triggering</summary>
+  
+  In the dev console, set:
+  ```js
+  document.cookie = "redirectUrl=http://evil.local"
+  ```
+  
+  Then reload the page.
+</details>
 
 ---
 
@@ -75,17 +81,18 @@ document.cookie = "redirectUrl=http://evil.local"
 - Vulnerable dependency
 - Persistent cross-site scripting
 
-**Malicious sink:** Vulnerable library (ends up in `innerHTML`)
+**Malicious sink:** vulnerable library -> `innerHTML` property setter
 
-**Payload source:** Data from `localStorage`.
+**Payload source:** `localStorage` ("config")
 
-
-**Hint:**
-
-```js
-// In dev tools:
-localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
-```
+<details>
+  <summary>Hint for triggering</summary>
+  
+  In the dev console, set:
+  ```js
+  localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
+  ```
+</details>
 
 ---
 
@@ -94,23 +101,24 @@ localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
 **Vulnerabilities showcased:**
 - Prototype pollution
 
-**Malicious sink:** Global object prototype modified via `postMessage`.
+**Malicious sink:** Global `Object` prototype
 
 **Payload source:** `postMessage` data (`event.data`).
 
-
-**Hint:**
-
-```json
-{
-  "constructor": {
-    "prototype": {
-      "isAdmin": true
+<details>
+  <summary>Hint for triggering</summary>
+  
+  In the dev console,  send this json with `window.postMessage(...)`;
+  ```json
+  {
+    "constructor": {
+      "prototype": {
+        "isAdmin": true
+      }
     }
   }
-}
-// send from the dev console with `window.postMessage(...)`.
-```
+  ```
+</details>
 
 ---
 
@@ -123,11 +131,12 @@ localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
 
 **Payload source:** `window.location.search`
 
-**Hint:**
+<details>
+  <summary>Hint for triggering</summary>
+  
+  Add a disallowed chracter (e.g. `?`) to the end of the generated (long) username found in the URL query parameters.
+</details>
 
-```json
-Add an exclamation mark (!) to the end of the generated (long) username found in the URL query parameters.
-```
 
 
 ## Prerequisites
@@ -171,24 +180,3 @@ Output is in the `dist/` folder.
 npm run build:webpack
 ```
 Output is in the `dist/` folder.
-
-## Linting
-```bash
-npm run lint
-```
-
-## Preview (after building with Vite)
-```bash
-npm run preview
-```
-Open [http://localhost:4173](http://localhost:4173) to view the production build.
-
-## Testing
-
-- **`npm test`**  
-  Runs Vitest in watch mode (with interactive UI).
-
-- **`npm run test:ci`**  
-  Single‐run for CI; outputs coverage (lcov + text).
-
-Tests live alongside code under `src/` as `*.test.ts(x)` files.
