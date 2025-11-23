@@ -11,6 +11,7 @@ import { EvalDemo } from './components/vulnerabilities/EvalDemo';
 import { RedirectDemo } from './components/vulnerabilities/RedirectDemo';
 import { PersistentXssDemo } from './components/vulnerabilities/PersistentXssDemo';
 import { ProtoPollutionDemo } from './components/vulnerabilities/ProtoPollutionDemo';
+import { ReDoSDemo } from './components/vulnerabilities/ReDoSDemo';
 
 const demos = [
   { Component: XssDemo, title: 'Feedback' },
@@ -18,6 +19,7 @@ const demos = [
   { Component: RedirectDemo, title: 'Go to Page' },
   { Component: PersistentXssDemo, title: 'XML Configuration' },
   { Component: ProtoPollutionDemo, title: 'Theme Settings' },
+  { Component: ReDoSDemo, title: 'Username checker' },
 ];
 
 const VulnerableApp: React.FC = () => {

@@ -101,7 +101,22 @@ localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
 // send from the dev console with `window.postMessage(...)`.
 ```
 
+---
 
+### ReDoSDemo
+
+**Vulnerabilities showcased:**
+- RegExp Denial of Service
+
+**Malicious sink:** `RegExp.test(...)`
+
+**Payload source:** `window.location.search`
+
+**Hint:**
+
+```json
+Add an exclamation mark (!) to the end of the generated (long) username found in the URL query parameters.
+```
 
 
 ## Prerequisites
