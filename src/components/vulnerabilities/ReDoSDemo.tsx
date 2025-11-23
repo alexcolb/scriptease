@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 
 export const ReDoSDemo: React.FC = () => {
 
-  const regex = new RegExp('^([A-Za-z0-9]+[ _-]?)+$', '')
 
   const [checkResult, setCheckResult] = useState<string>("Checking...");
 
@@ -11,12 +10,13 @@ export const ReDoSDemo: React.FC = () => {
     const params = new URLSearchParams(window.location.search);
     params.set("username", `user${Math.random().toString().split('.')[1]}${Math.random().toString().split('.')[1]}`);
     window.history.pushState({}, "", `${window.location.pathname}?${params.toString()}`);
-    window.location = window.location
+    window.location.reload();
   }
 
   const checkedUsername = (new URLSearchParams(window.location.search)).get("username")
 
   useEffect(() => {
+    const regex = new RegExp('^([A-Za-z0-9]+[ _-]?)+$', '')
 
     if (!checkedUsername) {
       setCheckResult("")

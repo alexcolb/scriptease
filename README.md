@@ -1,5 +1,16 @@
 # Intentionally Vulnerable Front-End Application
 
+## Security Warning
+
+This repository contains an **intentionally vulnerable front-end application** for **educational and testing purposes only**.
+
+**Do not use this code in production or with real data.**  
+Running it in a public environment may expose your system or users to risk.
+
+Use only in isolated or disposable environments.  
+The maintainers are not responsible for any misuse or resulting damage.
+
+
 ## Vulnerabilities
 
 ### XssDemo
