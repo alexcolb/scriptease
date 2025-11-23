@@ -13,7 +13,8 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ## Vulnerabilities
 
-### XssDemo
+
+### CommentsDemo
 
 **Vulnerabilities showcased:**
 - Cross-site scripting
@@ -32,7 +33,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ---
 
-### EvalDemo
+### CalculatorDemo
 
 **Vulnerabilities showcased:**
 - Command injection
@@ -53,7 +54,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ---
 
-### RedirectDemo
+### LoginDemo
 
 **Vulnerabilities showcased:**
 - Open redirect
@@ -75,7 +76,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ---
 
-### PersistentXssDemo
+### ConfigurationDemo
 
 **Vulnerabilities showcased:**
 - Vulnerable dependency
@@ -96,7 +97,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ---
 
-### ProtoPollutionDemo
+### ThemeLoaderDemo
 
 **Vulnerabilities showcased:**
 - Prototype pollution
@@ -122,7 +123,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 ---
 
-### ReDoSDemo
+### ValidatorDemo
 
 **Vulnerabilities showcased:**
 - RegExp Denial of Service

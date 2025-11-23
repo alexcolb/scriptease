@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export const PersistentXssDemo: React.FC = () => {
+export const ConfigurationDemo: React.FC = () => {
   const [stored, setStored] = useState('');
   const [config, setConfig] = useState(stored);
 

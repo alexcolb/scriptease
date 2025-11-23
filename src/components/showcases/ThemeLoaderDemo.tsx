@@ -17,7 +17,7 @@ const merge = (a: Record<string, any>, b: Record<string, any>) => {
   return a;
 };
 
-export const ProtoPollutionDemo: React.FC = () => {
+export const ThemeLoaderDemo: React.FC = () => {
   const defaultConfig: Config = { theme: 'light' };
   const [config, setConfig] = useState<Config>(defaultConfig);
 

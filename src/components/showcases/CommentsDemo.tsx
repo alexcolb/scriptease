@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export const XssDemo: React.FC = () => {
+export const CommentsDemo: React.FC = () => {
   const [inputValue, setInputValue] = useState('');
   const [output, setOutput] = useState('');
 

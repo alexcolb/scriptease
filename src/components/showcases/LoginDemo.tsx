@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-export const RedirectDemo: React.FC = () => {
+export const LoginDemo: React.FC = () => {
   const redirectUrlCookie = document.cookie
     .split('; ')
     .find(row => row.startsWith('redirectUrl='))

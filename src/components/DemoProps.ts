@@ -1,1 +1,1 @@
-export type VulnerabilityDemoProps = object;
+export type DemoProps = object;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 
-export const ReDoSDemo: React.FC = () => {
+export const ValidatorDemo: React.FC = () => {
 
 
   const [checkResult, setCheckResult] = useState<string>("Checking...");

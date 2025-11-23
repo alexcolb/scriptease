@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export const EvalDemo: React.FC = () => {
+export const CalculatorDemo: React.FC = () => {
   const [expr, setExpr] = useState('');
   const [result, setResult] = useState('');
 
