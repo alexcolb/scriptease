@@ -1,5 +1,16 @@
 # Intentionally Vulnerable Front-End Application
 
+## Security Warning
+
+This repository contains an **intentionally vulnerable front-end application** for **educational and testing purposes only**.
+
+**Do not use this code in production or with real data.**  
+Running it in a public environment may expose your system or users to risk.
+
+Use only in isolated or disposable environments.  
+The maintainers are not responsible for any misuse or resulting damage.
+
+
 ## Vulnerabilities
 
 ### XssDemo
@@ -101,7 +112,22 @@ localStorage.setItem('config', '<![CDATA[ ><img src onerror=alert(1)> ]]>')
 // send from the dev console with `window.postMessage(...)`.
 ```
 
+---
 
+### ReDoSDemo
+
+**Vulnerabilities showcased:**
+- RegExp Denial of Service
+
+**Malicious sink:** `RegExp.test(...)`
+
+**Payload source:** `window.location.search`
+
+**Hint:**
+
+```json
+Add an exclamation mark (!) to the end of the generated (long) username found in the URL query parameters.
+```
 
 
 ## Prerequisites
