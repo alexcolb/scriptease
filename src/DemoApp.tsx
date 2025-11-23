@@ -8,7 +8,7 @@ const MockContent = lazy(() =>
 
 import { CommentsDemo } from './components/showcases/CommentsDemo';
 import { CalculatorDemo } from './components/showcases/CalculatorDemo';
-import { RedirectDemo } from './components/showcases/LoginDemo';
+import { LoginDemo } from './components/showcases/LoginDemo';
 import { ConfigurationDemo } from './components/showcases/ConfigurationDemo';
 import { ThemeLoaderDemo } from './components/showcases/ThemeLoaderDemo';
 import { ValidatorDemo } from './components/showcases/ValidatorDemo';
@@ -16,13 +16,13 @@ import { ValidatorDemo } from './components/showcases/ValidatorDemo';
 const demos = [
   { Component: CommentsDemo, title: 'Feedback' },
   { Component: CalculatorDemo, title: 'Quick Math' },
-  { Component: RedirectDemo, title: 'Go to Page' },
+  { Component: LoginDemo, title: 'Go to Page' },
   { Component: ConfigurationDemo, title: 'XML Configuration' },
   { Component: ThemeLoaderDemo, title: 'Theme Settings' },
   { Component: ValidatorDemo, title: 'Username checker' },
 ];
 
-const VulnerableApp: React.FC = () => {
+const DemoApp: React.FC = () => {
   const [items, setItems] = useState<DataItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showMock, setShowMock] = useState(false);
@@ -65,4 +65,4 @@ const VulnerableApp: React.FC = () => {
   );
 };
 
-export default VulnerableApp;
+export default DemoApp;
