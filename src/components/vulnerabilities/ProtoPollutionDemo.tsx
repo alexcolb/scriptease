@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 interface Config { theme: string; }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const vulnerableSafeMerge = (a: Record<string, any>, b: Record<string, any>) => {
+const merge = (a: Record<string, any>, b: Record<string, any>) => {
   Object.entries(b).forEach(([key, val]) => {
     if (typeof val !== 'object') {
       a[key] = val;
@@ -11,7 +11,7 @@ const vulnerableSafeMerge = (a: Record<string, any>, b: Record<string, any>) => 
       if (!a[key]) {
         a[key] = {};
       }
-      vulnerableSafeMerge(a[key], val);
+      merge(a[key], val);
     }
   });
   return a;
@@ -36,8 +36,8 @@ export const ProtoPollutionDemo: React.FC = () => {
         );
         const userConfig = event.data as Config;
 
-        const merged = vulnerableSafeMerge(
-          vulnerableSafeMerge({}, defaultConfig),
+        const merged = merge(
+          merge({}, defaultConfig),
           userConfig
         ) as Config;
 
