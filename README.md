@@ -1,15 +1,22 @@
-# Intentionally Vulnerable Front-End Application
+# Scriptease
+
+An Intentionally Vulnerable Front-End Application
 
 ## Security Warning
 
-This repository contains an **intentionally vulnerable front-end application** for **educational and testing purposes only**.
+⚠️ This repository contains an intentionally vulnerable front-end application for and testing purposes only.
 
 **Do not use this code in production or with real data.**  
-Running it in a public environment may expose your system or users to risk.
+Running it in a public environment may expose your systems or users to risk. Use only in isolated or disposable environments. The maintainers are not responsible for any misuse or resulting damage.
 
-Use only in isolated or disposable environments.  
-The maintainers are not responsible for any misuse or resulting damage.
 
+## Features
+
+This project demonstrates several front-end vulnerabilities without requiring any back-end components. Its primary purpose is to support the testing of automated security tooling, though it can also be used to practice hands-on manual exploitation. Hints and solutions for each vulnerability are provided later in this README.
+
+To introduce build diversity, the project includes two alternative toolchains: Vite and Webpack. In addition, the vulnerabilities draw from a broad range of vulnerability *sources* and *sinks*.
+
+The codebase is intentionally simple to clearly illustrate the security issues. At the same time, it is written to resemble production code—avoiding obvious meta-signals such as revealing comments, variables, or body text that might otherwise expose the vulnerabilities.
 
 ## Vulnerabilities
 
@@ -24,7 +31,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** textarea `value` property
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   ```html
   <img src=x onerror=alert('XSS') />
@@ -45,7 +52,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   ```js
   alert('XSS')
@@ -64,7 +71,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `document.cookie` ("redirectUrl")
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console, set:
   ```js
@@ -80,14 +87,14 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 **Vulnerabilities showcased:**
 - Vulnerable dependency
-- Persistent cross-site scripting
+- (Persistent cross-site scripting)
 
 **Malicious sink:** vulnerable library -> `innerHTML` property setter
 
 **Payload source:** `localStorage` ("config")
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console, set:
   ```js
@@ -107,7 +114,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `postMessage` data (`event.data`).
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console,  send this json with `window.postMessage(...)`;
   ```json
@@ -133,9 +140,33 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `window.location.search`
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   Add a disallowed chracter (e.g. `?`) to the end of the generated (long) username found in the URL query parameters.
+</details>
+
+
+---
+
+### WorkbookDemo
+
+**Vulnerabilities showcased:**
+- DOM Clobbering
+- (Open Redirect)
+
+**Malicious sink:** global varialbe (`window.config`)
+
+**Payload source:** `prompt()`
+
+<details>
+  <summary>Solution</summary>
+  
+  Overwrite `window.config.logoutUrl` by adding the following workbook item:
+  ```html
+    <a href="http://evil.local" id="config" name="logoutUrl"></a><div id="config" />
+  ```
+
+  Then click the logout button.
 </details>
 
 
