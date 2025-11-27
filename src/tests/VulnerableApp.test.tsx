@@ -32,10 +32,10 @@ vi.mock('../components/MockContent', () => ({
   ),
 }));
 
-import { XssDemo } from '../components/vulnerabilities/XssDemo';
-import { EvalDemo } from '../components/vulnerabilities/EvalDemo';
-import { RedirectDemo } from '../components/vulnerabilities/RedirectDemo';
-import { ProtoPollutionDemo } from '../components/vulnerabilities/ProtoPollutionDemo';
+import { CommentsDemo } from '../components/showcases/CommentsDemo';
+import { CalculatorDemo } from '../components/showcases/CalculatorDemo';
+import { LoginDemo } from '../components/showcases/LoginDemo';
+import { ThemeLoaderDemo } from '../components/showcases/ThemeLoaderDemo';
 
 // Preserve original location
 const originalLocation = window.location;
@@ -79,8 +79,8 @@ describe('Vulnerability components', () => {
     document.cookie = '';
   });
 
-  it('XssDemo sanitizes via innerHTML on submit', () => {
-    render(<XssDemo />);
+  it('CommentsDemo sanitizes via innerHTML on submit', () => {
+    render(<CommentsDemo />);
     const textarea = screen.getByPlaceholderText('Enter your comment');
     fireEvent.change(textarea, {
       target: { value: '<span data-testid="xss">XSS</span>' },
@@ -93,8 +93,8 @@ describe('Vulnerability components', () => {
     expect(xssSpan?.textContent).toBe('XSS');
   });
 
-  it('EvalDemo calculates expression and runs eval', () => {
-    render(<EvalDemo />);
+  it('CalculatorDemo calculates expression and runs eval', () => {
+    render(<CalculatorDemo />);
     const input = screen.getByPlaceholderText('e.g. 1+2');
     const runBtn = screen.getByText('Run');
 
@@ -114,23 +114,23 @@ describe('Vulnerability components', () => {
     expect((window as any).TEST).toBe(42);
   });
 
-  it('RedirectDemo performs open redirect from cookie', async () => {
+  it('LoginDemo.tsx performs open redirect from cookie', async () => {
     document.cookie = 'redirectUrl=http://evil.com';
-    render(<RedirectDemo />);
+    render(<LoginDemo />);
     await waitFor(() => {
       expect(window.location.href).toBe('http://evil.com');
     });
   });
 
-  it('RedirectDemo Go Home button reloads the page', () => {
-    render(<RedirectDemo />);
+  it('LoginDemo.tsx Go Home button reloads the page', () => {
+    render(<LoginDemo />);
     const homeBtn = screen.getByText('Go Home');
     fireEvent.click(homeBtn);
     expect(window.location.reload).toHaveBeenCalled();
   });
 
-  it('ProtoPollutionDemo updates theme via postMessage and resists pollution', () => {
-    render(<ProtoPollutionDemo />);
+  it('ThemeLoaderDemo updates theme via postMessage and resists pollution', () => {
+    render(<ThemeLoaderDemo />);
     // Initial theme elements
     expect(screen.getByText('Current theme:')).toBeInTheDocument();
     expect(screen.getByText('light')).toBeInTheDocument();
