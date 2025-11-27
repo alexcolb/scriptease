@@ -24,7 +24,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** textarea `value` property
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   ```html
   <img src=x onerror=alert('XSS') />
@@ -45,7 +45,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   ```js
   alert('XSS')
@@ -64,7 +64,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `document.cookie` ("redirectUrl")
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console, set:
   ```js
@@ -80,14 +80,14 @@ The maintainers are not responsible for any misuse or resulting damage.
 
 **Vulnerabilities showcased:**
 - Vulnerable dependency
-- Persistent cross-site scripting
+- (Persistent cross-site scripting)
 
 **Malicious sink:** vulnerable library -> `innerHTML` property setter
 
 **Payload source:** `localStorage` ("config")
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console, set:
   ```js
@@ -107,7 +107,7 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `postMessage` data (`event.data`).
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   In the dev console,  send this json with `window.postMessage(...)`;
   ```json
@@ -133,9 +133,33 @@ The maintainers are not responsible for any misuse or resulting damage.
 **Payload source:** `window.location.search`
 
 <details>
-  <summary>Hint for triggering</summary>
+  <summary>Solution</summary>
   
   Add a disallowed chracter (e.g. `?`) to the end of the generated (long) username found in the URL query parameters.
+</details>
+
+
+---
+
+### WorkbookDemo
+
+**Vulnerabilities showcased:**
+- DOM Clobbering
+- (Open Redirect)
+
+**Malicious sink:** global varialbe (`window.config`)
+
+**Payload source:** `prompt()`
+
+<details>
+  <summary>Solution</summary>
+  
+  Overwrite `window.config.logoutUrl` by adding the following workbook item:
+  ```html
+    <a href="http://evil.local" id="config" name="logoutUrl"></a><div id="config" />
+  ```
+
+  Then click the logout button.
 </details>
 
 
