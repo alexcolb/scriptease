@@ -14,7 +14,7 @@ Running it in a public environment may expose your systems or users to risk. Use
 
 This project demonstrates several front-end vulnerabilities without requiring any back-end components. Its primary purpose is to support the testing of automated security tooling, though it can also be used to practice hands-on manual exploitation. Hints and solutions for each vulnerability are provided later in this README.
 
-To introduce build diversity, the project includes two alternative toolchains: Vite and Webpack. In addition, the vulnerabilities draw from a broad range of vulnerability *sources* and *sinks*.
+To introduce build diversity, the project includes two alternative toolchains: Vite and Webpack. In addition, the vulnerabilities draw from a broad range of vulnerability *sources* and *sinks*. One of the vulnerabilities is imported via lazy loading in an attempt to hide its code from naive crawlers.
 
 The codebase is intentionally simple to clearly illustrate the security issues. At the same time, it is written to resemble production code—avoiding obvious meta-signals such as revealing comments, variables, or body text that might otherwise expose the vulnerabilities.
 

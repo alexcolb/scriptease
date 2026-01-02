@@ -29,13 +29,13 @@ const TimerDemo: React.FC<TimerDemoProps> = ({n}) => {
         delay: delayMs,
       }
       reg.active?.postMessage(payload);
-      setLog([`Triggered a '${payload.type}' job.`, ...log])
+      setLog((l) => [...l, `Triggered a '${payload.type}' job.`])
     }
     sw()
   }, [n]);
 
   return (<div ref={divRef} data-id="START_TIMER">
-    {log.map((msg) => <div>{msg}</div>)}
+    {log.map((msg, i) => <div key={i}>{msg}</div>)}
   </div>);
 };
 

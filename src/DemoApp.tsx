@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import React, { useRef, useEffect } from 'react';
 
 
 import { CommentsDemo } from './components/showcases/CommentsDemo';

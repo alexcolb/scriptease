@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
+import React, { useState, lazy } from 'react';
 
 const TimerComponent = lazy(() =>
   import(/* webpackChunkName: "TimerDemo" */ './showcases/TimerDemo')
