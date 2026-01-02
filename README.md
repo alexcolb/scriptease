@@ -169,6 +169,23 @@ The codebase is intentionally simple to clearly illustrate the security issues. 
   Then click the logout button.
 </details>
 
+---
+
+### TimerDemo
+
+**Vulnerabilities showcased:**
+- Request Hijacking
+
+**Malicious sink:** service worker logic
+
+**Payload source:** `element.getAttribute`
+
+<details>
+  <summary>Solution</summary>
+  Using dev tools, modify the element's `data-id` HTML property to `DELETE_USER`.
+  Then start the "timer".
+</details>
+
 
 
 ## Prerequisites
@@ -212,3 +229,24 @@ Output is in the `dist/` folder.
 npm run build:webpack
 ```
 Output is in the `dist/` folder.
+
+### Sources used for taint tracking
+- [ ] location.href
+- [x] location.search
+- [ ] location.hash
+- [ ] document.referrer
+- [ ] URLSearchParams
+- [x] element.getAttribute()
+- [x] input.value
+- [x] textarea.value
+- [ ] window.name
+- [x] document.cookie
+- [x] localStorage
+- [ ] sessionStorage
+- [x] postMessage data
+- [ ] AJAX/Fetch responses
+- [ ] WebSocket messages
+- [ ] FileReader
+- [ ] Event listener
+- [x] prompt()
+

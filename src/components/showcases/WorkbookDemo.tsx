@@ -1,5 +1,11 @@
 import React, { useState } from 'react';
 
+declare global {
+  const DOMPurify: {
+    sanitize: (value: string) => string;
+  };
+}
+
 export const WorkbookDemo: React.FC = () => {
 
   const [sanitizedMessages, setSanitizedMessages] = useState<string[]>([])
