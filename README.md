@@ -1,6 +1,6 @@
 # Scriptease
 
-An Intentionally Vulnerable Front-End Application implemented in React.
+An Intentionally Vulnerable Front-End Application implemented in React + Webpack/Vite.
 
 ## Security Warning
 
